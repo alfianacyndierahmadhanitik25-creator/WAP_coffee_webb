@@ -34,6 +34,8 @@ services:
     image: mysql:8.0
     container_name: mysql-luma
     restart: unless-stopped
+    ports:
+      - "3307:3306"
     environment:
       MYSQL_ROOT_PASSWORD: luma_docker_root
       MYSQL_DATABASE: luma
@@ -49,4 +51,3 @@ volumes:
 networks:
   luma-network:
     driver: bridge
-

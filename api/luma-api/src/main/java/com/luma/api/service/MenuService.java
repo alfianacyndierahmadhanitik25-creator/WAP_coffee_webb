@@ -1,3 +1,4 @@
+
 package com.luma.api.service;
 
 import com.luma.api.entity.Menu;
@@ -34,23 +35,23 @@ public class MenuService {
 
     // UPDATE: Mengubah data menu
     public Menu updateMenu(Integer id, Menu menuDetails) {
-        Menu menu = menuRepository.findById(id)
+        Menu existingMenu = menuRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Menu tidak ditemukan"));
 
-        menu.setCategoryId(menuDetails.getCategoryId());
-        menu.setMenuName(menuDetails.getMenuName());
-        menu.setPrice(menuDetails.getPrice());
-        menu.setImage(menuDetails.getImage());
-        menu.setStatus(menuDetails.getStatus());
+        existingMenu.setCategoryId(menuDetails.getCategoryId());
+        existingMenu.setMenuName(menuDetails.getMenuName());
+        existingMenu.setPrice(menuDetails.getPrice());
+        existingMenu.setImage(menuDetails.getImage());
+        existingMenu.setStatus(menuDetails.getStatus());
 
-        return menuRepository.save(menu);
+        return menuRepository.save(existingMenu);
     }
 
     // DELETE: Menghapus menu
     public void deleteMenu(Integer id) {
-        Menu menu = menuRepository.findById(id)
+        Menu existingMenu = menuRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Menu tidak ditemukan"));
 
-        menuRepository.delete(menu);
+        menuRepository.delete(existingMenu);
     }
 }

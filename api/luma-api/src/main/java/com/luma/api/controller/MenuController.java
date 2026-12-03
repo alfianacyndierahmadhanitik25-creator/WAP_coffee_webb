@@ -58,15 +58,19 @@ public class MenuController {
     }
 
     // DELETE: Menghapus menu
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteMenu(@PathVariable Integer id) {
+   @DeleteMapping("/{id}")
+public ResponseEntity<?> deleteMenu(@PathVariable Integer id) {
 
-        try {
-            menuService.deleteMenu(id);
-            return ResponseEntity.noContent().build();
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+    try {
+        menuService.deleteMenu(id);
+        return ResponseEntity.noContent().build();
+
+    } catch (Exception e) {
+        e.printStackTrace();
+
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(e.getClass().getSimpleName() + ": " + e.getMessage());
+    }
     }
 }
-
